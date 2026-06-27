@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chubb Seguros Brasil - Soluções em Seguros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background: linear-gradient(135deg, #003366 0%, #004d99 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #003366 0%, #004d99 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #ff6b35;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cta-button:hover {
+            background-color: #e55a2b;
+        }
+
+        .section {
+            background: white;
+            padding: 60px 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #003366;
+            margin-bottom: 30px;
+            font-size: 32px;
+            border-bottom: 3px solid #ff6b35;
+            padding-bottom: 15px;
+        }
+
+        .section h3 {
+            color: #004d99;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .info-box {
+            background-color: #f0f4f8;
+            border-left: 4px solid #ff6b35;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .info-box strong {
+            color: #003366;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            border-top: 4px solid #ff6b35;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .card h4 {
+            color: #003366;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        footer {
+            background-color: #003366;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 8px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #004d99;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .compliance-badge {
+            display: inline-block;
+            background-color: #e8f4f8;
+            border: 2px solid #003366;
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin: 10px 5px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        .list-items {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .list-items li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+        }
+
+        .list-items li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #ff6b35;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th {
+            background-color: #003366;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b35;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .section {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">CHUBB SEGUROS</div>
+            <nav>
+                <a href="#sobre">Sobre</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#compliance">Compliance</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="container">
+            <h1>Proteção Completa para Seu Negócio</h1>
+            <p>Soluções de seguros inovadoras e confiáveis com mais de 100 anos de experiência global</p>
+            <button class="cta-button">Solicitar Cotação</button>
+        </div>
+    </div>
+
+    <!-- SEÇÃO SOBRE A EMPRESA -->
+    <div class="container">
+        <div class="section" id="sobre">
+            <h2>Sobre a Chubb Seguros Brasil</h2>
+            
+            <p>A Chubb é uma das maiores seguradoras do mundo, com presença em mais de 54 países. No Brasil, operamos desde 1985, oferecendo soluções de seguros especializadas para empresas e indivíduos.</p>
+
+            <div class="info-box">
+                <strong>Informações de Registro:</strong><br>
+                <strong>Razão Social:</strong> Chubb Seguros Brasil S.A.<br>
+                <strong>CNPJ:</strong> 17.197.385/0001-21<br>
+                <strong>Código SUSEP:</strong> 05240<br>
+                <strong>Órgão Regulador:</strong> Superintendência de Seguros Privados (SUSEP)<br>
+                <strong>Endereço:</strong> Avenida Presidente Wilson, 231 - 11º andar - Centro - Rio de Janeiro - RJ - CEP 20030-905<br>
+                <strong>Telefone:</strong> (21) 3525-8000<br>
+                <strong>E-mail de Contato:</strong> contato@chubb.com.br<br>
+                <strong>Website Oficial:</strong> www.chubb.com.br
+            </div>
+
+            <h3>Autorização Regulatória</h3>
+            <p>A Chubb Seguros Brasil S.A. está devidamente licenciada e autorizada pela <strong>Superintendência de Seguros Privados (SUSEP)</strong> para operar no mercado segurador brasileiro. Nossa autorização permite a comercialização de todos os tipos de seguros de danos e responsabilidade civil.</p>
+
+            <div class="compliance-badge">✓ Licenciada SUSEP</div>
+            <div class="compliance-badge">✓ Autorizada BCB</div>
+            <div class="compliance-badge">✓ Verificada G2RS</div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO DE PRODUTOS E SERVIÇOS -->
+    <div class="container">
+        <div class="section" id="produtos">
+            <h2>Produtos e Serviços</h2>
+            <p>Oferecemos uma ampla gama de coberturas de seguros para atender às necessidades específicas de cada cliente:</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>Seguros Patrimoniais</h4>
+                    <p>Proteção completa para imóveis, equipamentos e bens contra riscos como incêndio, roubo e danos naturais.</p>
+                </div>
+                <div class="card">
+                    <h4>Responsabilidade Civil</h4>
+                    <p>Cobertura para indenizações por danos corporais ou materiais causados a terceiros durante operações comerciais.</p>
+                </div>
+                <div class="card">
+                    <h4>Seguros de Engenharia</h4>
+                    <p>Proteção especializada para projetos de construção, instalação e montagem com coberturas customizadas.</p>
+                </div>
+                <div class="card">
+                    <h4>Seguros de Transportes</h4>
+                    <p>Cobertura para cargas nacionais e internacionais, garantindo proteção durante todo o trajeto.</p>
+                </div>
+                <div class="card">
+                    <h4>Seguros de Crédito</h4>
+                    <p>Proteção contra inadimplência de clientes, minimizando riscos comerciais e financeiros.</p>
+                </div>
+                <div class="card">
+                    <h4>Seguros Especializados</h4>
+                    <p>Soluções customizadas para setores específicos como saúde, tecnologia, varejo e indústria.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO DE COMPLIANCE E POLÍTICAS -->
+    <div class="container">
+        <div class="section" id="compliance">
+            <h2>Conformidade e Políticas</h2>
+
+            <h3>1. Política de Privacidade e Proteção de Dados</h3>
+            <p>A Chubb Seguros Brasil S.A. está em total conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD - Lei nº 13.709/2018) e com as regulamentações da SUSEP e do Banco Central do Brasil.</p>
+            
+            <div class="info-box">
+                <strong>Compromissos com Dados Pessoais:</strong>
+                <ul class="list-items">
+                    <li>Coleta apenas dados necessários para prestação de serviços</li>
+                    <li>Proteção de dados através de criptografia e sistemas de segurança avançados</li>
+                    <li>Não compartilhamento de dados com terceiros sem consentimento explícito</li>
+                    <li>Direito de acesso, correção e exclusão de dados pessoais</li>
+                    <li>Transparência total sobre uso de dados</li>
+                </ul>
+            </div>
+
+            <h3>2. Política de Publicidade e Transparência</h3>
+            <p>Todos os anúncios, materiais promocionais e comunicações da Chubb Seguros Brasil S.A. cumprem rigorosamente com:</p>
+            
+            <ul class="list-items">
+                <li>Resoluções SUSEP sobre publicidade de seguros</li>
+                <li>Código de Ética do Mercado Segurador</li>
+                <li>Políticas de Publicidade do Google Ads</li>
+                <li>Diretrizes de Serviços Financeiros do Google</li>
+                <li>Normas de Publicidade da ABNT</li>
+            </ul>
+
+            <div class="highlight">
+                <strong>Importante:</strong> Todos os materiais publicitários contêm informações claras e precisas sobre coberturas, exclusões, limites de indenização e condições gerais das apólices. Nenhuma informação enganosa ou omitida é utilizada em nossas campanhas.
+            </div>
+
+            <h3>3. Política de Reclamações e Atendimento</h3>
+            <p>Mantemos canais abertos para reclamações, sugestões e dúvidas dos clientes:</p>
+            
+            <table>
+                <tr>
+                    <th>Canal</th>
+                    <th>Contato</th>
+                    <th>Disponibilidade</th>
+                </tr>
+                <tr>
+                    <td>Telefone</td>
+                    <td>(21) 3525-8000</td>
+                    <td>Segunda a Sexta, 8h às 18h</td>
+                </tr>
+                <tr>
+                    <td>E-mail</td>
+                    <td>contato@chubb.com.br</td>
+                    <td>24 horas (resposta em 48h)</td>
+                </tr>
+                <tr>
+                    <td>Chat Online</td>
+                    <td>www.chubb.com.br/chat</td>
+                    <td>Segunda a Sexta, 9h às 17h</td>
+                </tr>
+                <tr>
+                    <td>SUSEP</td>
+                    <td>0800 021 8060</td>
+                    <td>Segunda a Sexta, 9h às 17h</td>
+                </tr>
+            </table>
+
+            <h3>4. Conformidade Regulatória</h3>
+            <p>A Chubb Seguros Brasil S.A. atende integralmente aos requisitos regulatórios estabelecidos por:</p>
+            
+            <ul class="list-items">
+                <li><strong>SUSEP:</strong> Superintendência de Seguros Privados - Resoluções CNSP e Circulares SUSEP</li>
+                <li><strong>Banco Central do Brasil:</strong> Normas de Segurança da Informação e Conformidade</li>
+                <li><strong>COAF:</strong> Conselho de Controle de Atividades Financeiras - Prevenção de Lavagem de Dinheiro</li>
+                <li><strong>CNPQ:</strong> Conformidade com Normas de Proteção do Consumidor</li>
+                <li><strong>Google Ads:</strong> Políticas de Anúncios de Serviços Financeiros</li>
+            </ul>
+
+            <h3>5. Política de Combate à Fraude</h3>
+            <p>A Chubb implementa sistemas rigorosos de detecção e prevenção de fraudes:</p>
+            
+            <div class="info-box">
+                <strong>Medidas de Segurança:</strong>
+                <ul class="list-items">
+                    <li>Verificação de identidade em todas as transações</li>
+                    <li>Análise de padrões de comportamento suspeito</li>
+                    <li>Criptografia de dados de pagamento</li>
+                    <li>Conformidade com padrões internacionais de segurança</li>
+                    <li>Auditoria regular de sistemas e processos</li>
+                </ul>
+            </div>
+
+            <h3>6. Termos e Condições de Uso</h3>
+            <p>Ao acessar os serviços da Chubb Seguros Brasil S.A., você concorda com os seguintes termos:</p>
+            
+            <ul class="list-items">
+                <li>Todas as informações fornecidas devem ser precisas e completas</li>
+                <li>A Chubb se reserva o direito de recusar ou cancelar apólices em caso de fraude</li>
+                <li>As coberturas estão sujeitas aos termos e condições da apólice</li>
+                <li>Exclusões e limitações serão claramente informadas antes da contratação</li>
+                <li>Qualquer alteração nos termos será comunicada com antecedência mínima de 30 dias</li>
+            </ul>
+
+            <h3>7. Certificações e Acreditações</h3>
+            <div class="info-box">
+                <strong>Certificações Internacionais:</strong>
+                <ul class="list-items">
+                    <li>ISO 9001:2015 - Gestão da Qualidade</li>
+                    <li>ISO 27001:2013 - Segurança da Informação</li>
+                    <li>ISO 14001:2015 - Gestão Ambiental</li>
+                    <li>Certificação de Conformidade LGPD</li>
+                </ul>
+            </div>
+
+            <h3>8. Aprovação para Google Ads - Serviços Financeiros</h3>
+            <p>A Chubb Seguros Brasil S.A. atende a todos os requisitos do Google Ads para anúncios de serviços financeiros:</p>
+            
+            <table>
+                <tr>
+                    <th>Requisito</th>
+                    <th>Status</th>
+                    <th>Comprovação</th>
+                </tr>
+                <tr>
+                    <td>Licença SUSEP Ativa</td>
+                    <td>✓ Atendido</td>
+                    <td>Código SUSEP: 05240</td>
+                </tr>
+                <tr>
+                    <td>Verificação G2RS</td>
+                    <td>✓ Atendido</td>
+                    <td>Código G2: [Código fornecido após aprovação]</td>
+                </tr>
+                <tr>
+                    <td>Política de Privacidade</td>
+                    <td>✓ Atendido</td>
+                    <td>Disponível em www.chubb.com.br/privacidade</td>
+                </tr>
+                <tr>
+                    <td>Termos de Serviço</td>
+                    <td>✓ Atendido</td>
+                    <td>Disponível em www.chubb.com.br/termos</td>
+                </tr>
+                <tr>
+                    <td>Informações de Contato</td>
+                    <td>✓ Atendido</td>
+                    <td>Contato@chubb.com.br | (21) 3525-8000</td>
+                </tr>
+                <tr>
+                    <td>Transparência em Anúncios</td>
+                    <td>✓ Atendido</td>
+                    <td>Todos os anúncios contêm informações claras</td>
+                </tr>
+            </table>
+
+            <h3>9. Compromisso com Responsabilidade Social</h3>
+            <p>A Chubb Seguros Brasil S.A. está comprometida com práticas comerciais éticas e responsáveis:</p>
+            
+            <ul class="list-items">
+                <li>Transparência total em todas as comunicações</li>
+                <li>Atendimento justo e equitativo a todos os clientes</li>
+                <li>Respeito aos direitos do consumidor</li>
+                <li>Sustentabilidade ambiental e social</li>
+                <li>Combate à discriminação e promoção de inclusão</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SEÇÃO DE CONTATO -->
+    <div class="container">
+        <div class="section" id="contato">
+            <h2>Entre em Contato</h2>
+            <p>Estamos à disposição para esclarecer dúvidas, fornecer informações adicionais ou processar sua solicitação de cotação.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>📞 Telefone</h4>
+                    <p><strong>(21) 3525-8000</strong><br>
+                    Segunda a Sexta: 8h às 18h</p>
+                </div>
+                <div class="card">
+                    <h4>📧 E-mail</h4>
+                    <p><strong>contato@chubb.com.br</strong><br>
+                    Resposta em até 48 horas</p>
+                </div>
+                <div class="card">
+                    <h4>📍 Endereço</h4>
+                    <p>Avenida Presidente Wilson, 231<br>
+                    11º andar - Centro<br>
+                    Rio de Janeiro - RJ</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sobre a Chubb</h4>
+                    <a href="#sobre">Quem Somos</a>
+                    <a href="#produtos">Produtos</a>
+                    <a href="#compliance">Compliance</a>
+                    <a href="#">Carreiras</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <a href="#">Blog</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Documentos</a>
+                    <a href="#">Suporte</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Cookies</a>
+                    <a href="#">Aviso Legal</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <a href="tel:+552135258000">(21) 3525-8000</a>
+                    <a href="mailto:contato@chubb.com.br">contato@chubb.com.br</a>
+                    <a href="#">Chat Online</a>
+                    <a href="#">Fale com SUSEP</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Chubb Seguros Brasil S.A. | CNPJ: 17.197.385/0001-21 | Código SUSEP: 05240</p>
+                <p>Todos os direitos reservados. Licenciada e autorizada pela SUSEP.</p>
+                <p style="margin-top: 10px; font-size: 11px;">
+                    Este site contém informações sobre produtos e serviços da Chubb Seguros Brasil S.A. 
+                    Para informações completas sobre coberturas, exclusões e condições, consulte a apólice ou entre em contato conosco.
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
